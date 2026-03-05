@@ -1,0 +1,75 @@
+/* Фон для калькулятора */
+body {
+  background-color: #f4f4f4; /* Светло-серый фон, как у многих новостных сайтов */
+  color: #1a1a1a; /* Почти черный текст */
+  font-family: 'Georgia', 'Times New Roman', serif; /* Более «газетный» шрифт с засечками */
+  line-height: 1.6;
+}
+
+.header {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    font-weight: 800; /* Очень жирный */
+    font-size: 2.2rem; /*Выcота символов */
+    text-align: left; /* Выровняй по левому краю, как в статье */
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ccc; /* Серая разделительная линия */
+}
+.calculator {
+  margin-top: 50px
+}
+/* опишем базовый стиль кнопки калькулятора */
+.my-btn {
+  margin-right: 5px;           /* задаем отступ от кнопки справа */
+  margin-top: 5px;             /* задаем отступ от кнопки сверху*/
+  width: 50px;                 /* задаем ширину кнопки */
+  height: 50px;                /* задаем высоту кнопки */
+  border-radius: 0%;          /* округляем кнопку */
+
+  background: #e8e8e8; /* Светло-серый фон */
+  color: #2c3e50; /* Темно-синий, почти черный текст */
+  border: 1px solid #b0b0b0; /* Добавь тонкую рамку */
+
+  font-size: 1.5rem;           /* увеличим размер шрифта */
+  font-family: Arial, Helvetica, sans-serif; /* сменим шрифт */
+  font-weight: bold;
+  cursor: pointer;             /* при наведении на кнопку курсор будет изменен со стрелки на 'указательный палец' */
+  user-select: none;           /* отключаем возможность выделить текст внутри кнопки */
+}
+
+.my-btn:hover {
+    background-color: #c0c0c0; /* Серый при наведении */
+    color: #000;
+    border-color: #7f8c8d;
+}
+
+/* active - это состояние активации элемента. В случае кнопки - нажатие на нее */
+.my-btn:active {
+  filter: brightness(130%); /* увеличим интенсивность цвета для эффекта вспышки */
+}
+
+.my-btn.primary,
+.my-btn.secondary,
+.my-btn.execute {
+    background: #d0d0d0; /* Единый, чуть более темный фон для всех "особых" кнопок */
+    color: #111;
+}
+
+/* селектор для поля вывода результата */
+.result {
+  border-radius: 99px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 220px;
+  height: 50px;
+  margin-bottom: 15px;         /* отступ снизу */
+  padding-right: 10px;         /* выступ справа */
+  background: #ffffff; /* Чисто белый */
+  color: #2c3e50; /* Темный текст */
+  border: 1px solid #aaa;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); /* Легкая тень внутри */
+  font-weight: normal;
+  font-size: 1.5rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
