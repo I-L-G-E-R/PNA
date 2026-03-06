@@ -1,0 +1,67 @@
+/* Стили для шапки */
+.site-header {
+  background-color: #000000;  /* Чёрный фон */
+  color: #ffffff;              /* Белый текст */
+  padding: 10px 0;             /* Вертикальные отступы внутри шапки */
+  position: sticky;            /* Шапка прилипает к верху при скролле (можно заменить на fixed) */
+  top: 0;                      /* Для sticky/fixed */
+  z-index: 1000;               /* Чтобы шапка была поверх другого контента */
+  width: 100%;
+}
+
+.header-container {
+  max-width: 1200px;           /* Ограничиваем ширину для больших экранов */
+  margin: 0 auto;               /* Центрируем контейнер */
+  display: flex;                /* Используем flex для расположения элементов */
+  justify-content: space-between; /* Логотип слева, меню справа */
+  align-items: center;          /* Выравниваем по вертикали */
+  padding: 0 20px;              /* Отступы по бокам */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;                    /* Расстояние между картинкой и текстом */
+}
+
+.logo-image {
+  height: 40px;                 /* Высота эмблемы */
+  width: auto;                  /* Ширина подстроится пропорционально */
+  border-radius: 5px;           /* Можно слегка скруглить, если нужно */
+}
+
+.site-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.main-nav {
+  display: flex;
+  gap: 20px;                    /* Расстояние между ссылками */
+}
+
+.main-nav a {
+  color: #ffffff;               /* Белые ссылки */
+  text-decoration: none;        /* Убираем подчёркивание */
+  font-size: 1rem;
+  padding: 5px 0;
+  transition: color 0.3s;       /* Плавное изменение цвета при наведении */
+}
+
+.main-nav a:hover {
+  color: #cccccc;               /* Светло-серый при наведении */
+  text-decoration: underline;    /* Можно добавить подчёркивание */
+}
+
+/* Чтобы контент не прятался под прилипшей шапкой */
+body {
+  margin: 0;
+}
+
+/* Если шапка sticky, то padding-top можно убрать или оставить */
+
+.first-paragraph {
+  margin-top: 50px
+}
