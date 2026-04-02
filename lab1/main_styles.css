@@ -37,9 +37,12 @@
   text-decoration: none;
 }
 
+nav {
+  gap: 20px
+}
+
 .main-nav {
   display: flex;
-  gap: 20px;                    /* Расстояние между ссылками */
 }
 
 .main-nav a {
@@ -62,6 +65,42 @@ body {
 
 /* Если шапка sticky, то padding-top можно убрать или оставить */
 
-.first-paragraph {
-  margin-top: 50px
+.side-nav {
+  margin-top: 10px
 }
+
+.side-nav a {
+  color: #626366;
+  text-decoration: none;
+  display: block;  /* Каждая ссылка займёт всю ширину и будет на новой строке */
+  margin-bottom: 8px;
+}
+
+.first-div {
+  text-align:center;
+}
+
+h2 {
+  font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+.center-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.centered-image {
+  max-width: 80%;
+}
+
+.pagination-item {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+
