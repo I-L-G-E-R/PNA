@@ -1,0 +1,406 @@
+/* =========================================
+   БАЗОВЫЕ СТИЛИ И ШАПКА
+========================================= */
+body {
+  margin: 0;
+  background-color: #fafafa; /* Очень светлый серый фон, как на сайте */
+  color: #1a1a1a;
+  font-family: 'Arial', 'Helvetica', sans-serif; /* Для меню и интерфейса */
+  line-height: 1.6;
+}
+
+.site-header {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  padding: 10px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.header-container {
+  max-width: 1600px;
+  display: flex;
+  margin: 0 auto; 
+  align-items: center;
+  padding: 0 20px;
+}
+
+.logo-image {
+  height: 40px;
+  width: auto;
+  border-radius: 5px;
+}
+
+/* =========================================
+   ТРЕХКОЛОНОЧНЫЙ МАКЕТ (Главная страница)
+========================================= */
+.page-layout {
+  display: flex;
+  max-width: 1600px; /* Очень широкий контейнер */
+  margin: 0 auto;
+  padding: 30px 20px;
+  justify-content: space-between;
+  gap: 40px; /* Расстояние между колонками */
+  align-items: flex-start;
+}
+
+/* 15% ширины */
+.left-sidebar {
+  width: 18%;
+  min-width: 220px;
+  position: sticky;
+  top: 80px; /* Прилипает при скролле */
+}
+
+/* 65-70% ширины */
+.main-content {
+  width: 62%;
+  max-width: 1000px;
+}
+
+/* 15-20% ширины - ТЕПЕРЬ НЕ ПРИЛИПАЕТ */
+.right-sidebar {
+  width: 20%;
+  min-width: 260px;
+  /* Убираем position: sticky и top: 80px */
+  position: relative; 
+}
+
+/* =========================================
+   ЛЕВОЕ МЕНЮ
+========================================= */
+.side-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  color: #4a4a4a;
+  text-decoration: none;
+  font-size: 1.05rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.menu-link .icon {
+  margin-right: 12px;
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+.menu-link:hover {
+  background-color: #f0f0f0;
+  color: #000;
+}
+
+.menu-divider {
+  height: 1px;
+  background-color: #e5e5e5;
+  margin: 10px 0;
+}
+
+/* =========================================
+   ЦЕНТРАЛЬНАЯ ЧАСТЬ (Статья)
+========================================= */
+.breadcrumbs {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.breadcrumbs span {
+  color: #cc0000; /* Акцентный цвет Истории.РФ */
+  cursor: pointer;
+}
+
+.article-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #111;
+  margin-top: 0;
+  margin-bottom: 25px;
+  line-height: 1.2;
+}
+
+.center-container { 
+  margin-bottom: 30px;
+}
+
+.full-width-media {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.article-text {
+  font-family: 'Georgia', 'Times New Roman', serif; /* Газетный шрифт для текста */
+  font-size: 1.15rem;
+  color: #222;
+}
+
+.article-text p {
+  margin-bottom: 20px;
+}
+
+.pagination-item {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.pagination-item button {
+  padding: 8px 15px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.pagination-item button:hover {
+  background-color: #eee;
+}
+
+/* =========================================
+   ПРАВОЕ МЕНЮ (Виджеты)
+========================================= */
+.widget-box {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+.widget-title {
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #111;
+}
+
+.widget-text {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.github-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  background-color: #24292e;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+.github-btn:hover { background-color: #1b1f23; }
+.github-btn .icon { margin-right: 8px; }
+
+/* Виджет "Новое" */
+.news-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  transition: opacity 0.2s;
+}
+.news-item:last-child { border-bottom: none; }
+.news-item:hover { opacity: 0.7; }
+
+.news-author {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #cc0000;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.news-author::before {
+  content: "■ ";
+  color: #cc0000;
+}
+
+.news-title {
+  font-size: 1.05rem;
+  margin: 0 0 5px 0;
+  color: #111;
+  line-height: 1.3;
+}
+
+.news-desc {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0;
+  font-family: 'Georgia', serif;
+}
+
+
+/* =========================================
+   СТРАНИЦА КАЛЬКУЛЯТОРА (Из вашего кода)
+========================================= */
+
+.header {
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  text-align: center;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+.calc-page-layout {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  gap: 40px; 
+  align-items: flex-start;
+}
+
+.calc-sidebar {
+  position: sticky;
+  top: 80px;      
+  flex-shrink: 0; 
+}
+
+.calc-main-content {
+  flex-grow: 1;
+  font-family: 'Georgia', serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.floated-image {
+  float: left;            
+  max-width: 350px;       
+  margin-right: 25px;     
+  margin-bottom: 15px;    
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.calculator-block {
+  background-color: #1c1c1c; 
+  padding: 30px 20px 20px 20px;
+  border-radius: 15px;
+  border: 3px solid #b30000; 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 15px rgba(0,0,0,0.8);
+  position: relative; 
+  width: max-content;
+}
+
+.calc-tag {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  background-color: #cc0000; 
+  color: white;
+  font-family: 'Arial', sans-serif;
+  font-weight: bold;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+  letter-spacing: 1px;
+}
+
+.result {
+  background-color: #f4f4f4;
+  color: #000000;
+  height: 60px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 15px;
+  font-size: 2rem;
+  font-family: 'Courier New', Courier, monospace; 
+  font-weight: bold;
+  margin-bottom: 20px;
+  border: 2px solid #555;
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.2);
+}
+
+.calc-buttons > div {
+  display: flex;
+  gap: 8px; 
+  margin-bottom: 8px;
+}
+
+.my-btn {
+  width: 55px;
+  height: 55px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  background-color: #e0e0e0; 
+  color: #111;
+  box-shadow: 0 4px 0 #999; 
+  transition: all 0.1s;
+}
+
+.my-btn:active {
+  transform: translateY(4px); 
+  box-shadow: 0 0 0 #999;
+}
+
+.my-btn.primary {
+  background-color: #cc0000;
+  color: white;
+  box-shadow: 0 4px 0 #7a0000;
+}
+.my-btn.primary:active { box-shadow: 0 0 0 #7a0000; }
+
+.my-btn.secondary {
+  background-color: #444;
+  color: white;
+  box-shadow: 0 4px 0 #222;
+}
+.my-btn.secondary:active { box-shadow: 0 0 0 #222; }
+
+/* ДЕКОРАТИВНЫЕ "ПУШКИ" */
+.gun {
+  position: absolute;
+  background: linear-gradient(to right, #555, #222, #555); 
+  border: 1px solid #111;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+  z-index: -1; 
+}
+
+.gun-top-left, .gun-top-right {
+  width: 12px;
+  height: 35px;
+  top: -25px; 
+  border-radius: 3px 3px 0 0;
+}
+.gun-top-left { left: 40px; }
+.gun-top-right { right: 40px; }
+
+.gun-side-left, .gun-side-right {
+  width: 25px;
+  height: 10px;
+  top: 120px;
+  background: linear-gradient(to bottom, #555, #222, #555);
+}
+.gun-side-left {
+  left: -20px; 
+  border-radius: 3px 0 0 3px;
+}
+.gun-side-right {
+  right: -20px; 
+  border-radius: 0 3px 3px 0;
+}
