@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная — История флота</title>
+    <link rel="stylesheet" href="main_styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+    <div class="header-container">
+        <a href="index.html" class="logo-wrapper">
+            <img src="emblem.png" alt="Yamato History" class="logo-image">
+        </a>
+
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li><a href="#" class="nav-link">ТЕЛЕКАНАЛ</a></li>
+                <li><a href="#" class="nav-link">ПЕРЕДАЧИ</a></li>
+                <li><a href="#" class="nav-link">ПРОЕКТЫ</a></li>
+                <li><a href="#" class="nav-link">ТЕСТЫ</a></li>
+                <li><a href="chronicle.html" class="nav-link">ВИДЕО</a></li>
+                <li><a href="calculator.html" class="nav-link">КАЛЬКУЛЯТОР</a></li>
+            </ul>
+        </nav>
+    </div>
+    </header>
+
+    <main class="home-main-content">
+        
+        <section class="carousel-section">
+            <div class="carousel-container">
+                <button class="carousel-btn prev-btn">&#10094;</button>
+                
+                <div class="carousel-track-wrapper">
+                    <div class="carousel-track" id="carouselTrack">
+                        
+                        <div class="carousel-slide">
+                            <a href="gagarin.html" class="slide-link">
+                                <img src="slide1.jpg" alt="Новость 1">
+                                <div class="slide-caption">Неделя Космоса в России</div>
+                            </a>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <a href="holy.html" class="slide-link">
+                                <img src="slide2.jpg" alt="Новость 2">
+                                <div class="slide-caption">Выставка «Святые образа русского подвига»</div>
+                            </a>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <a href="baikal.html" class="slide-link">
+                                <img src="slide3.jpg" alt="Новость 3">
+                                <div class="slide-caption">Исторический форум «Россия и страны восточноазиатского региона. История взаимодействия» в Забайкалье</div>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <button class="carousel-btn next-btn">&#10095;</button>
+
+                <div class="carousel-dots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="cards-section">
+            <h2 class="section-title">Последние статьи</h2>
+            <div class="cards-container">
+                <article class="news-card">
+                    <div class="card-content">
+                        <a href="gagarin.html" class="card-link">
+                        <img src="card1.jpg" alt="Статья 2" class="card-img">
+                        <h3 class="card-title">Орудия главного калибра</h3>
+                        <p class="card-text">Как инженеры создавали 460-мм пушки, способные стрелять на 40 километров.</p>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="card-content">
+                        <a href="holy.html" class="card-link">
+                        <img src="card2.jpg" alt="Статья 2" class="card-img">
+                        <h3 class="card-title">Тактика ночного боя</h3>
+                        <p class="card-text">Почему японский флот делал ставку на ночные торпедные атаки и прожекторы.</p>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    
+                    <div class="card-content">
+                        <a href="baikal.html" class="card-link">
+                        <img src="card3.jpg" alt="Статья 3" class="card-img">
+                        <h3 class="card-title">Радарные системы</h3>
+                        <p class="card-text">Отставание в электронике и попытки наверстать упущенное к 1944 году.</p>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="carousel.js"></script>
+</body>
+</html>
