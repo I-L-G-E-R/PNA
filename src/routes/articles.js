@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const articlesController = require('../controllers/articlesController');
+
+router.get('/', articlesController.getAllArticles);
+router.get('/:id', articlesController.getArticleById);
+router.post('/', articlesController.createArticle);
+router.patch('/:id', articlesController.updateArticle);
+router.delete('/:id', articlesController.deleteArticle);
+
+module.exports = router;
