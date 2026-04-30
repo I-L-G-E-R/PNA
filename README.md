@@ -4,6 +4,7 @@
 Контрольные вопросы: основные составляющие web, опишите URI, напишите HTML для страницы из заголовка и абзаца текста, отличительные черты протокола HTTP
 Листинг кода:
 calculator.html:
+```html
 <!DOCTYPE html>
 <html>
 
@@ -120,7 +121,8 @@ calculator.html:
   </div> 
 </body>
 </html>
-
+```
+```html
 main_calculator.html:
 <!DOCTYPE html>
 <html lang="ru">
@@ -254,3 +256,4 @@ main_calculator.html:
 
 </body>
 </html>
+```
