@@ -6,6 +6,7 @@
 Контрольные вопросы: опишите структуру вашего проекта, что такое MVC, что такое роутинг, ключевые этапы рендера<br>
 <br>
 Листинг кода:<br>
+<br>
 index.html:
 ```html
 <!DOCTYPE html>
@@ -202,7 +203,7 @@ holy.html:
 </html>
 ```
 carousel.js:
-```html
+```js
 document.addEventListener('DOMContentLoaded', () => {
     const track = document.getElementById('carouselTrack');
     const slides = Array.from(track.children);
