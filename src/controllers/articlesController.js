@@ -47,6 +47,28 @@ const deleteArticle = (req, res) => {
     res.status(204).send();
 };
 
-module.exports = {
-    getAllArticles, getArticleById, createArticle, updateArticle, deleteArticle
+const updateFullArticle = (req, res) => {
+  const { id } = req.params;
+
+  const updatedArticle = articlesService.replaceArticle(id, req.body);
+
+  if (!updatedArticle) {
+    return res.status(404).json({ error: "Статья не найдена" });
+  }
+
+  res.json(updatedArticle);
 };
+
+const deleteArticleWithPut = (req, res) => {
+    const result = articlesService.removeWithPut();
+
+    if (result.deletedCount === 0) {
+        return res.status(404).json({ message: 'Таких статей не найдено' });
+    }
+    res.json({message: `Удалено ${result.deletedCount} статей`});
+};
+
+module.exports = {
+    getAllArticles, getArticleById, createArticle, updateArticle, deleteArticle, updateFullArticle, deleteArticleWithPut
+};
+

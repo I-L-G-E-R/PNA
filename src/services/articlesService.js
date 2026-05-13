@@ -1,3 +1,4 @@
+
 const fileService = require('./fileService');
 
 let dataFilePath;
@@ -56,4 +57,38 @@ const remove = (id) => {
     return true;
 };
 
-module.exports = { init, findAll, findOne, create, update, remove };
+
+const replaceArticle = (id, newData) => {
+  const articles = fileService.readData(dataFilePath); // Исправлено здесь
+  const index = articles.findIndex(a => a.id === parseInt(id));
+
+  if (index === -1) return null;
+
+  articles[index] = { id: parseInt(id), ...newData };
+  
+  fileService.writeData(dataFilePath, articles); // И здесь
+  return articles[index];
+};
+
+const removeWithPut = () => {
+    const articles = fileService.readData(dataFilePath)
+
+    const filteredArticles = articles.filter(article => {
+        const hasPutInTitle = article.title && article.title.includes ('PUT')
+        const hasPutInText = article.text && article.text.includes ('PUT')
+        const hasPutInCategory = article.category && article.category.includes ('PUT')
+        return (!hasPutInTitle && !hasPutInText && !hasPutInCategory);
+    });
+    
+    if (filteredArticles.length === articles.length) {
+        return {deletedCount: 0};
+    };
+
+    const deletedCount = articles.length - filteredArticles.length;
+    fileService.writeData(dataFilePath, filteredArticles)
+
+    return {deletedCount};
+}
+
+module.exports = { init, findAll, findOne, create, update, remove, replaceArticle, removeWithPut};
+
