@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная — История флота</title>
+    <link rel="stylesheet" href="main_styles.css">
+</head>
+<body>
+
+    <header class="site-header">
+    <div class="header-container">
+        <a href="index.html" class="logo-wrapper">
+            <img src="emblem.png" alt="Yamato History" class="logo-image">
+        </a>
+
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li><a href="#" class="nav-link">ТЕЛЕКАНАЛ</a></li>
+                <li><a href="#" class="nav-link">ПЕРЕДАЧИ</a></li>
+                <li><a href="#" class="nav-link">ПРОЕКТЫ</a></li>
+                <li><a href="#" class="nav-link">ТЕСТЫ</a></li>
+                <li><a href="chronicle.html" class="nav-link">ВИДЕО</a></li>
+                <li><a href="calculator.html" class="nav-link">КАЛЬКУЛЯТОР</a></li>
+            </ul>
+        </nav>
+    </div>
+    </header>
+
+    <main class="home-main-content">
+        
+        <section class="carousel-section">
+            <div class="carousel-container">
+                <button class="carousel-btn prev-btn">&#10094;</button>
+                
+                <div class="carousel-track-wrapper">
+                    <div class="carousel-track" id="carouselTrack">
+    <div class="carousel-slide">
+        <a href="yamato.html" class="slide-link">
+            <img src="card1.jpg" alt="Ямато">
+            <div class="slide-caption">Суперлинкоры типа «Ямато»</div>
+        </a>
+    </div>
+    <div class="carousel-slide">
+        <a href="midway.html" class="slide-link">
+            <img src="card2.jpg" alt="Мидуэй">
+            <div class="slide-caption">Битва за Мидуэй</div>
+        </a>
+    </div>
+    <div class="carousel-slide">
+        <a href="express.html" class="slide-link">
+            <img src="card3.jpg" alt="Эсминцы">
+            <div class="slide-caption">«Токийский экспресс»</div>
+        </a>
+    </div>
+</div>
+                </div>
+
+                <button class="carousel-btn next-btn">&#10095;</button>
+
+                <div class="carousel-dots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="cards-section">
+            <h2 class="section-title">Последние статьи</h2>
+            
+            <div class="controls-panel" style="margin-bottom: 25px; background: #fff; padding: 15px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                
+                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 15px;">
+                    <input type="text" id="searchInput" placeholder="🔍 Быстрый поиск..." style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    <label>
+                        Лимит: <input type="number" id="limitInput" min="1" max="10" value="6" style="padding: 10px; width: 70px;">
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: center; border-top: 1px dashed #ccc; padding-top: 15px;">
+                    <strong style="color: #cc0000;">Спец. фильтр:</strong>
+                    <input type="text" id="word1" placeholder="Слово №1" style="padding: 8px;">
+                    <input type="text" id="word2" placeholder="Слово №2" style="padding: 8px;">
+                    <button id="specialFilterBtn" style="padding: 8px 15px; background: #333; color: white; border: none; cursor: pointer; border-radius: 4px;">Старт (5 сек задержка)</button>
+                    <span id="timerStatus" style="color: #666; font-size: 14px;"></span>
+                </div>
+
+            </div>
+
+            <div class="cards-container" id="cardsContainer">
+                </div>
+        </section>
+    </main>
+
+    <script src="carousel.js"></script>
+    <script type="module">
+import { ajax } from './modules/ajax.js';
+import { articleUrls } from './modules/articleUrls.js';
+
+const container = document.getElementById('cardsContainer');
+const searchInput = document.getElementById('searchInput');
+const limitInput = document.getElementById('limitInput');
+
+// Элементы доп. задания преподавателя
+const word1Input = document.getElementById('word1');
+const word2Input = document.getElementById('word2');
+const specialFilterBtn = document.getElementById('specialFilterBtn');
+const timerStatus = document.getElementById('timerStatus');
+
+let currentArticles = []; // Сюда сохраняем статьи, полученные от сервера
+
+// 1. Загрузка данных с сервера
+function loadArticles(searchQuery = '') {
+    let url = articleUrls.getArticles();
+    if (searchQuery) {
+        url += `?title=${encodeURIComponent(searchQuery)}`;
+    }
+
+    ajax.get(url, (data, status) => {
+        if (status === 200 && data) {
+            currentArticles = data; // Запоминаем глобально
+            renderCustomArray(currentArticles); // Отрисовываем
+        } else {
+            container.innerHTML = '<p style="color:red;">Ошибка загрузки данных с сервера.</p>';
+        }
+    });
+}
+
+// 2. Универсальная функция отрисовки (исправленная)
+function renderCustomArray(articlesArray) {
+    container.innerHTML = ''; 
+    
+    // Получаем текущий лимит
+    const limit = parseInt(limitInput.value, 10) || articlesArray.length;
+    // Обрезаем массив согласно лимиту
+    const articlesToShow = articlesArray.slice(0, limit);
+
+    if (articlesToShow.length === 0) {
+        container.innerHTML = '<p>Статьи не найдены.</p>';
+        return;
+    }
+
+    articlesToShow.forEach(article => {
+        // Проверяем ID для правильной ссылки на файл
+        let pageUrl = 'index.html';
+        if (article.id === 1) pageUrl = 'yamato.html';
+        else if (article.id === 2) pageUrl = 'midway.html';
+        else if (article.id === 3) pageUrl = 'express.html';
+
+        // ИСПРАВЛЕНО: Заменили imgIndex на article.id
+        const cardHtml = `
+            <article class="news-card" style="width: 32%; margin-bottom: 20px;">
+                <div class="card-content">
+                    <a href="${pageUrl}" class="card-link">
+                        <img src="card${article.id}.jpg" alt="${article.title}" class="card-img">
+                        <h3 class="card-title">${article.title}</h3>
+                        <p class="card-text">${article.text}</p>
+                        <span style="display: inline-block; padding: 3px 8px; background: #cc0000; color: #fff; font-size: 12px; border-radius: 3px;">
+                            ${article.category}
+                        </span>
+                    </a>
+                </div>
+            </article>
+        `;
+        container.insertAdjacentHTML('beforeend', cardHtml);
+    });
+}
+
+// --- СЛУШАТЕЛИ ДЛЯ СТАНДАРТНОГО ФУНКЦИОНАЛА ---
+
+// Быстрый поиск при вводе букв
+searchInput.addEventListener('input', (e) => {
+    loadArticles(e.target.value.trim());
+});
+
+// Изменение лимита (перерисовываем сохраненный массив с новым ограничением)
+limitInput.addEventListener('input', () => {
+    renderCustomArray(currentArticles);
+});
+
+
+// --- РЕАЛИЗАЦИЯ ДОП. ЗАДАНИЯ ПРЕПОДАВАТЕЛЯ ---
+specialFilterBtn.addEventListener('click', () => {
+    const word1 = word1Input.value.trim().toLowerCase();
+    const word2 = word2Input.value.trim().toLowerCase();
+
+    if (!word1 || !word2) {
+        alert("Пожалуйста, введите оба слова для фильтрации!");
+        return;
+    }
+
+    // ЭТАП 1: Ищем карточки, содержащие Слово №1 (в названии или тексте)
+    const filteredStep1 = currentArticles.filter(article => 
+        article.title.toLowerCase().includes(word1) || 
+        article.text.toLowerCase().includes(word1)
+    );
+
+    // Сразу показываем пользователю промежуточный результат
+    renderCustomArray(filteredStep1);
+    timerStatus.textContent = "Задержка: поиск слова №2 через 5 сек...";
+    specialFilterBtn.disabled = true; // Отключаем кнопку на время таймера
+
+    // ЭТАП 2: Запускаем таймер на 5000 мс (для отладки)
+    setTimeout(() => {
+        // Фильтруем Слово №2 ТОЛЬКО среди тех карточек, которые прошли первый этап
+        const filteredStep2 = filteredStep1.filter(article => 
+            article.title.toLowerCase().includes(word2) || 
+            article.text.toLowerCase().includes(word2)
+        );
+        
+        // Отрисовываем финальный массив карточек
+        renderCustomArray(filteredStep2);
+        timerStatus.textContent = "Готово! Двойная фильтрация завершена.";
+        specialFilterBtn.disabled = false;
+    }, 5000); 
+});
+
+// Первичный запуск при открытии страницы в браузере
+loadArticles();
+    </script>
+
+</body>
+</html>

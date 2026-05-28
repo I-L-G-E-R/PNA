@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Линкор «Ямато» | История.РФ</title>
+    <link rel="stylesheet" href="main_styles.css">
+</head>
+<body class="history-page">
+    <header class="site-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="index.html"><img src="emblem.png" alt="История.РФ" class="logo-image"></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <main class="content-area">
+            <article class="news-article" id="articleContainer">
+                <p>Загрузка данных с сервера...</p>
+            </article>
+        </main>
+    </div>
+
+    <script type="module">
+        import { ajax } from './modules/ajax.js';
+        import { articleUrls } from './modules/articleUrls.js';
+
+        const container = document.getElementById('articleContainer');
+        const ARTICLE_ID = 3; // Указываем, какую статью грузить (для Мидуэй будет 2)
+
+        // Делаем запрос к конкретной статье по ID
+        ajax.get(articleUrls.getArticleById(ARTICLE_ID), (data, status) => {
+            if (status === 200 && data) {
+                // Рисуем HTML, подставляя данные с сервера
+                container.innerHTML = `
+                    <header class="article-header">
+                        <h1 class="article-title">${data.title}</h1>
+                        <div class="article-meta"><span class="article-date" style="background:#cc0000; padding:3px 8px; border-radius:3px; color:#fff;">${data.category}</span></div>
+                    </header>
+                    <div class="article-body">
+                        <p class="lead-text">${data.text}</p>
+                        <img src="card${data.id}.jpg" alt="${data.title}" class="main-article-img">
+                    </div>
+                `;
+            } else {
+                container.innerHTML = '<p style="color: red;">Ошибка загрузки статьи с сервера.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
