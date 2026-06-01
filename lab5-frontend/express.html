@@ -27,12 +27,12 @@
         import { articleUrls } from './modules/articleUrls.js';
 
         const container = document.getElementById('articleContainer');
-        const ARTICLE_ID = 3; // Указываем, какую статью грузить (для Мидуэй будет 2)
+        const ARTICLE_ID = 3; // ID для Токийского экспресса
 
-        // Делаем запрос к конкретной статье по ID
-        ajax.get(articleUrls.getArticleById(ARTICLE_ID), (data, status) => {
-            if (status === 200 && data) {
-                // Рисуем HTML, подставляя данные с сервера
+        async function loadSingleArticle() {
+            const data = await ajax.get(articleUrls.getArticleById(ARTICLE_ID));
+            
+            if (data) {
                 container.innerHTML = `
                     <header class="article-header">
                         <h1 class="article-title">${data.title}</h1>
@@ -46,7 +46,9 @@
             } else {
                 container.innerHTML = '<p style="color: red;">Ошибка загрузки статьи с сервера.</p>';
             }
-        });
+        }
+
+        loadSingleArticle();
     </script>
 </body>
 </html>

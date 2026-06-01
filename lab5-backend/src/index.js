@@ -6,12 +6,13 @@ const articlesService = require('./services/articlesService');
 const app = express();
 const PORT = 3000;
 
-// Инициализация пути к файлу данных
 const DATA_FILE_PATH = path.join(__dirname, 'data/articles.json');
 articlesService.init(DATA_FILE_PATH);
 
-// Middleware для парсинга JSON
 app.use(express.json());
+
+// Выходим из папки src и заходим в public
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 // Логирование запросов
 app.use((req, res, next) => {
@@ -19,10 +20,10 @@ app.use((req, res, next) => {
     next();
 });
 
-// Подключение роутов
+// Подключение роутов API
 app.use('/api/articles', articlesRouter);
 
-// Обработка 404
+// Этот блок сработает только если файл не найден в public и маршрут не совпал с /api/articles
 app.use((req, res) => {
     res.status(404).json({ error: 'Маршрут не найден' });
 });
