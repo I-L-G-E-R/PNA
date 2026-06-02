@@ -1,13 +1,8 @@
-# Зависимости проекта
-node_modules/
-package-lock.json
+# Игнорируем абсолютно всё по умолчанию
+/*
 
-# Системные файлы Windows и WSL
-*.Zone.Identifier
-Thumbs.db
-Desktop.ini
-
-# Логи и временные файлы редакторов
-*.log
-.vscode/
-.idea/
+# Исключения: эти файлы и папки Гит обязан отслеживать
+!/src/
+!/package.json
+!/README.md
+!/.gitignore
