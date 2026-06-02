@@ -1,0 +1,15 @@
+# Системный мусор Windows и WSL (скрываем мусорные метаданные)
+*.Zone.Identifier
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Локальные кэши редакторов кода
+.vscode/
+.idea/
+*.suo
+*.swp
+
+# Логи работы локальных серверов
+*.log
+npm-debug.log*
