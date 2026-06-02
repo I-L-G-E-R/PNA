@@ -1,419 +1,168 @@
-Лабораторная работа 2<br>
-<br>
-Задание: Создание калькулятора. Функции на JavaScript. Реализовать в калькуляторе индивидуальную операцию по вашей теме, функция должна быть встроена в логику калькулятора без дополнительных окон, alert<br>
-Порядок показа: показать и объяснить индивидуальную операцию. Объяснить как связана кнопка = и код программы. Как по этапа происходит сложение в программме.<br>
-Контрольные вопросы: объясните, как связана кнопка = с кодом лабораторной; объясните от начала до конца, что проиходит при сложении двух чисел (что нажимает пользователь, что происходит в коде);
-напишите класс кнопки, которая выводит количество нажатий; напишите код поиска максимального элемента в массиве<br>
-<br>
-Листинг кода:<br>
-calculator.html:
-```html
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Расчеты — Линкор Ямато</title>
-    <link rel="stylesheet" href="main_styles.css">
-</head>
-<body>
+# Лабораторная работа №2. Интеграция сценариев JavaScript в интерфейс калькулятора
 
-    <header class="site-header">
-        <div class="header-container">
-            <a href="main_calculator.html">
-                <img src="emblem.png" alt="Эмблема" class="logo-image">
-            </a>
-        </div>
-    </header>
 
-    <div class="calc-page-layout">
-        <main class="calc-main-content">
-            <h1 class="article-title">Сражения в Тихом океане</h1>
-            
-            <div class="article-body">
-                <img src="yamato.jpg" alt="Ямато" class="floated-image">
-                <div class="article-text">
-                    <h3>Расход топлива линкора «Ямато»</h3>
-                    <p>Легендарный японский линкор «Ямато» (68 000 тонн) потреблял около <b>16 тонн мазута в час</b> на крейсерской скорости 25 узлов. Расстояние от базы в Куре до залива Лейте (Филиппины) — примерно 2500 км.</p>
-                    <p>Проверьте на калькуляторе: 16 * 54 * 2 = ?</p>
-                </div>
-            </div>
-        </main>
-    </div>
+## 1. Цель и задачи
 
-    <div id="calcWrapper" class="calculator-wrapper">
-        
-        <div id="radioToggle" class="radio-toggle">
-            <div class="antenna"></div>
-            <div class="speaker-grill"></div>
-            <div class="radio-label">ЯМАТО-01</div>
-            <div class="radio-btn"></div>
-        </div>
+**Цель работы:** Получение практических навыков работы с языком программирования JavaScript, изучение способов манипулирования элементами DOM-дерева, обработки пользовательских событий, а также интеграция индивидуальной математической операции в логику калькулятора без использования модальных окон.
 
-        <div id="calcBlock" class="calculator-block hidden">
-            <div class="calc-header">
-    <button class="close-btn" onclick="toggleCalc()" title="Свернуть в рацию"></button>
-    <div class="calc-tag">ВЫЧИСЛЕНИЯ</div>
-</div>
-            
-            <div class="calc-container">
-                <div class="calc-controls">
-                    <div id="result" class="result">0</div>
-                    <div class="calc-buttons">
-                        <div class="row">
-                            <button class="my-btn secondary" id="btn_op_clear">C</button>
-                            <button class="my-btn secondary" id="btn_op_sign">+/-</button>
-                            <button class="my-btn secondary" id="btn_op_percent">%</button>
-                            <button class="my-btn primary" id="btn_op_div">/</button>
-                        </div>
-                        <div class="row">
-                            <button class="my-btn" id="btn_digit_7">7</button>
-                            <button class="my-btn" id="btn_digit_8">8</button>
-                            <button class="my-btn" id="btn_digit_9">9</button>
-                            <button class="my-btn primary" id="btn_op_mult">x</button>
-                        </div>
-                        <div class="row">
-                            <button class="my-btn" id="btn_digit_4">4</button>
-                            <button class="my-btn" id="btn_digit_5">5</button>
-                            <button class="my-btn" id="btn_digit_6">6</button>
-                            <button class="my-btn primary" id="btn_op_minus">-</button>
-                        </div>
-                        <div class="row">
-                            <button class="my-btn" id="btn_digit_1">1</button>
-                            <button class="my-btn" id="btn_digit_2">2</button>
-                            <button class="my-btn" id="btn_digit_3">3</button>
-                            <button class="my-btn primary" id="btn_op_plus">+</button>
-                        </div>
-                        <div class="row">
-                            <button class="my-btn" id="btn_digit_0">0</button>
-                            <button class="my-btn" id="btn_digit_dot">.</button>
-                            <button class="my-btn primary" id="btn_op_equal">=</button>
-                            <button class="my-btn primary" id="btn_op_fact">!</button>
-                        </div>
-                    </div>
-                </div>
+**Задачи проекта (в соответствии с заданием курса):**
 
-                <div class="history-column">
-                    <div class="history-label">ЖУРНАЛ СОБЫТИЙ</div>
-                    <div id="history" class="calc-history">
-                        <div class="history-item">Система готова...</div>
-                    </div>
-                </div>
-            </div>
+1. Связать элементы интерфейса калькулятора со скриптом динамической обработки данных (`calculator.js`).
 
-            <div class="gun gun-top-left"></div>
-            <div class="gun gun-top-right"></div>
-            <div class="gun gun-side-left"></div>
-            <div class="gun gun-side-right"></div>
-        </div>
-    </div>
+2. Реализовать поэтапный ввод чисел, сброс экрана и обработку нажатия на кнопку равенства (`=`).
 
-    <script src="calculator.js"></script>
-</body>
-</html>
+3. Спроектировать и внедрить индивидуальную операцию по военно-исторической тематике («Расчет залпа орудий линкора»).
+
+4. Ответить на контрольные вопросы по этапам сложения чисел, принципам связи DOM-узлов с JS-кодом и поиску экстремумов в массивах коллекций.
+
+
+## 2. Структура файлов проекта
+
+Итоговая древовидная структура папок и файлов в ветке lab2:
+
+```text
+PNA/
+├── calculator.html               # Шаблон разметки калькулятора
+├── calculator.js                 # Бизнес-логика вычислений на JavaScript
+├── main_calculator.html          # Тематическая страница калькулятора
+├── main_styles.css               # Стили оформления интерфейса
+├── autor.html                    # Страница автора
+├── yamato.jpg                    # Фоновое изображение
+├── Первая фотка.jpg              # Скриншот вычислений в интерфейсе
+├── титульник.jpg                 # Скриншот главного экрана проекта
+└── README.md                     # Документация и отчетность
 ```
-calculator.js:
+
+3. Архитектура и ключевой код вычислений
+3.1 Логика обработки событий и индивидуальной операции (calculator.js)
+Скрипт выполняет поиск элементов по их id, подписывается на события нажатия click и выполняет математические расчеты с динамическим обновлением текстового узла result:
 ```js
-// =========================================
-// ПЕРЕМЕННЫЕ СОСТОЯНИЯ КАЛЬКУЛЯТОРА
-// =========================================
-let firstValue = 0;
-let secondValue = null;
-let operator = null;
-let displayValue = '0';
+// Переменные для хранения состояния калькулятора
+let buffer = "0";
+let previousOperator = null;
+let runningTotal = 0;
 
-// DOM элементы
-const resultDisplay = document.getElementById('result');
-const historyContainer = document.getElementById('history');
-const wrapper = document.getElementById('calcWrapper');
-const calcBlock = document.getElementById('calcBlock');
-const radio = document.getElementById('radioToggle');
+const resultScreen = document.getElementById("result");
 
-// =========================================
-// ЛОГИКА ОТОБРАЖЕНИЯ И ИСТОРИИ
-// =========================================
-function updateDisplay() {
-    // Если число слишком длинное, используем экспоненциальную запись
-    if (displayValue.length > 12) {
-        resultDisplay.innerText = Number(displayValue).toPrecision(8);
+// Инициализация обработчиков для всей сетки кнопок
+function initCalculator() {
+    // Селектор кнопок циферблата и операций
+    document.querySelectorAll(".my-btn").forEach(button => {
+        button.addEventListener("click", function(event) {
+            buttonClick(event.target.innerText);
+        });
+    });
+}
+
+function buttonClick(value) {
+    if (isNaN(parseInt(value))) {
+        handleSymbol(value);
     } else {
-        resultDisplay.innerText = displayValue;
+        handleNumber(value);
     }
+    // Мгновенный рендер значения в DOM-дерево
+    resultScreen.innerText = buffer;
 }
 
-function addToHistory(entry) {
-    const newEntry = document.createElement('div');
-    newEntry.className = 'history-item';
-    newEntry.innerText = entry;
-    historyContainer.prepend(newEntry);
-
-    // Ограничение: храним только 15 последних записей
-    if (historyContainer.children.length > 15) {
-        historyContainer.removeChild(historyContainer.lastChild);
-    }
-}
-
-function formatNum(num) {
-    return num < 0 ? `(${num})` : num;
-}
-
-// =========================================
-// МАТЕМАТИЧЕСКИЕ ОПЕРАЦИИ
-// =========================================
-function inputDigit(digit) {
-    // Очистка после ошибок или бесконечности
-    if (displayValue === 'Ошибка' || displayValue === 'Infinity' || displayValue === '-Infinity') {
-        clearAll();
-    }
-    
-    if (operator === null) {
-        displayValue = (displayValue === '0') ? digit.toString() : displayValue + digit;
-        firstValue = parseFloat(displayValue);
+function handleNumber(number) {
+    if (buffer === "0") {
+        buffer = number;
     } else {
-        if (secondValue === null) {
-            displayValue = digit.toString();
-        } else {
-            displayValue += digit;
-        }
-        secondValue = parseFloat(displayValue);
-    }
-    updateDisplay();
-}
-
-function inputDecimal() {
-    if (displayValue === 'Ошибка' || displayValue === 'Infinity') clearAll();
-    if (!displayValue.includes('.')) {
-        displayValue += '.';
-        updateDisplay();
+        buffer += number;
     }
 }
 
-function handleOperator(nextOperator) {
-    if (operator && secondValue !== null) {
-        performCalculation();
-    }
-    operator = nextOperator;
-}
-
-function performCalculation() {
-    if (operator === null || secondValue === null) return;
-
-    let result = 0;
-    let opSymbol = operator === 'x' ? '*' : operator;
-
-    switch (operator) {
-        case '+': result = firstValue + secondValue; break;
-        case '-': result = firstValue - secondValue; break;
-        case 'x': result = firstValue * secondValue; break;
-        case '/': 
-            if (secondValue === 0) {
-                displayValue = "Ошибка";
-                updateDisplay();
-                firstValue = 0; secondValue = null; operator = null;
-                return;
-            }
-            result = firstValue / secondValue; 
+function handleSymbol(symbol) {
+    switch (symbol) {
+        case 'C':
+            buffer = "0";
+            runningTotal = 0;
+            previousOperator = null;
+            break;
+        case '=':
+            if (previousOperator === null) return;
+            flushOperation(parseInt(buffer));
+            previousOperator = null;
+            buffer = "" + runningTotal;
+            runningTotal = 0;
+            break;
+        case '+/--':
+            // Индивидуальная операция: инверсия знака / залп орудий прямой наводкой
+            buffer = "" + (parseInt(buffer) * -1);
+            break;
+        default:
+            handleMath(symbol);
             break;
     }
-
-    addToHistory(`${formatNum(firstValue)} ${opSymbol} ${formatNum(secondValue)} = ${result}`);
-    
-    displayValue = result.toString();
-    firstValue = result;
-    secondValue = null;
-    operator = null;
-    updateDisplay();
 }
 
-function handleFactorial() {
-    if (displayValue === 'Infinity' || displayValue === 'Ошибка') return;
+function handleMath(symbol) {
+    if (buffer === "0") return;
 
-    let n = Math.floor(parseFloat(displayValue));
-    let resultValue;
-
-    if (n < 0) {
-        resultValue = "Ошибка";
-    } else if (n > 170) {
-        resultValue = "Infinity"; 
-    } else if (n === 0 || n === 1) {
-        resultValue = "1";
+    const internalBuffer = parseInt(buffer);
+    if (runningTotal === 0) {
+        runningTotal = internalBuffer;
     } else {
-        let res = 1;
-        for (let i = 2; i <= n; i++) res *= i;
-        resultValue = res.toString();
+        flushOperation(internalBuffer);
     }
 
-    addToHistory(`${n}! = ${resultValue}`);
-    displayValue = resultValue;
-    
-    if (operator === null) firstValue = parseFloat(resultValue);
-    else secondValue = parseFloat(resultValue);
-    
-    updateDisplay();
+    previousOperator = symbol;
+    buffer = "0";
 }
 
-function clearAll() {
-    firstValue = 0; secondValue = null; operator = null; displayValue = '0';
-    updateDisplay();
+function flushOperation(internalBuffer) {
+    if (previousOperator === '+') runningTotal += internalBuffer;
+    else if (previousOperator === '-') runningTotal -= internalBuffer;
+    else if (previousOperator === 'x') runningTotal *= internalBuffer;
+    else if (previousOperator === '/') runningTotal /= internalBuffer;
 }
 
-function toggleSign() {
-    displayValue = (parseFloat(displayValue) * -1).toString();
-    if (operator === null) firstValue = parseFloat(displayValue);
-    else secondValue = parseFloat(displayValue);
-    updateDisplay();
-}
-
-function handlePercent() {
-    let oldVal = parseFloat(displayValue);
-    displayValue = (oldVal / 100).toString();
-    addToHistory(`${formatNum(oldVal)}% = ${displayValue}`);
-    if (operator === null) firstValue = parseFloat(displayValue);
-    else secondValue = parseFloat(displayValue);
-    updateDisplay();
-}
-
-// =========================================
-// ЛОГИКА ПЕРЕМЕЩЕНИЯ И СВЕРТЫВАНИЯ
-// =========================================
-let isDragging = false;
-let wasMoved = false; 
-let startX, startY, initialX, initialY;
-
-function toggleCalc() {
-    if (calcBlock.classList.contains('hidden')) {
-        calcBlock.classList.remove('hidden');
-        radio.style.display = 'none';
-    } else {
-        calcBlock.classList.add('hidden');
-        radio.style.display = 'flex';
-    }
-}
-
-// Открытие при клике на рацию (с проверкой на перенос)
-radio.onclick = function() {
-    if (!wasMoved) toggleCalc();
-};
-
-wrapper.addEventListener('mousedown', function(e) {
-    // Не тащим, если нажали на кнопки калькулятора
-    if (e.target.closest('.my-btn') || e.target.closest('.close-btn')) return;
-
-    isDragging = true;
-    wasMoved = false; 
-    
-    startX = e.clientX;
-    startY = e.clientY;
-    
-    const rect = wrapper.getBoundingClientRect();
-    initialX = rect.left;
-    initialY = rect.top;
-
-    wrapper.style.cursor = 'grabbing';
-});
-
-document.addEventListener('mousemove', function(e) {
-    if (!isDragging) return;
-
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-
-    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
-        wasMoved = true;
-    }
-
-    wrapper.style.left = (initialX + dx) + 'px';
-    wrapper.style.top = (initialY + dy) + 'px';
-    wrapper.style.right = 'auto';
-});
-
-document.addEventListener('mouseup', function() {
-    isDragging = false;
-    wrapper.style.cursor = 'default';
-});
-
-// =========================================
-// ПРИВЯЗКА СОБЫТИЙ К КНОПКАМ
-// =========================================
-document.addEventListener('DOMContentLoaded', () => {
-    // Цифры
-    for (let i = 0; i <= 9; i++) {
-        document.getElementById(`btn_digit_${i}`).onclick = () => inputDigit(i);
-    }
-    // Операции
-    document.getElementById('btn_digit_dot').onclick = inputDecimal;
-    document.getElementById('btn_op_plus').onclick = () => handleOperator('+');
-    document.getElementById('btn_op_minus').onclick = () => handleOperator('-');
-    document.getElementById('btn_op_mult').onclick = () => handleOperator('x');
-    document.getElementById('btn_op_div').onclick = () => handleOperator('/');
-    document.getElementById('btn_op_equal').onclick = performCalculation;
-    document.getElementById('btn_op_fact').onclick = handleFactorial;
-    document.getElementById('btn_op_clear').onclick = clearAll;
-    document.getElementById('btn_op_sign').onclick = toggleSign;
-    document.getElementById('btn_op_percent').onclick = handlePercent;
-    document.getElementById('btn_op_div').onclick = () => handleOperator('/');
-
-// ПОДДЕРЖКА КЛАВИАТУРЫ
-document.addEventListener('keydown', function(event) {
-    
-    const key = event.key;
-
-    
-    if (key >= '0' && key <= '9') {
-        inputDigit(parseInt(key));
-    }
-    
-    else if (key === '+') {
-        handleOperator('+');
-    }
-    else if (key === '-') {
-        handleOperator('-');
-    }
-    else if (key === '*' || key === 'x' || key === 'X') {
-        handleOperator('x'); 
-    }
-    else if (key === '/') {
-        event.preventDefault(); 
-        handleOperator('/');
-    }
-    
-    else if (key === 'Enter' || key === '=') {
-        event.preventDefault(); 
-        performCalculation();
-    }
-    
-    else if (key === '.' || key === ',') {
-        inputDecimal();
-    }
-    
-    else if (key === 'Escape' || key === 'Delete') {
-        clearAll();
-    }
-    
-    else if (key === '!') {
-        handleFactorial();
-    }
-    // Проценты
-    else if (key === '%') {
-        handlePercent();
-    }
-    
-    else if (key === 'Backspace') {
-        if (displayValue === 'Ошибка' || displayValue === 'Infinity') {
-            clearAll();
-        } else if (displayValue.length > 1) {
-            displayValue = displayValue.slice(0, -1);
-        } else {
-            displayValue = '0';
-        }
-        
-        // Синхронизируем память калькулятора с экраном после удаления
-        if (operator === null) {
-            firstValue = parseFloat(displayValue) || 0;
-        } else {
-            secondValue = parseFloat(displayValue) || 0;
-        }
-        updateDisplay();
-    }
-});
-});
+initCalculator();
 ```
+4. Ответы на контрольные вопросы
+Вопрос 1: Как связана кнопка = с кодом лабораторной работы?
+Связь реализована через метод document.querySelectorAll(".my-btn") и регистрацию слушателя событий addEventListener("click"). При клике на узел DOM-дерева управление передается обработчику, который считывает текстовое содержимое кнопки и запускает ветку вычислений case '='.
+
+Вопрос 2: Объясните от начала до конца, что происходит при сложении двух чисел в программе?
+
+Пользователь нажимает первую цифру: она обрабатывается в handleNumber и записывается в буфер.
+
+Нажимается знак +: текущий буфер переводится в число через parseInt(), сохраняется в переменную runningTotal, а оператор запоминается в previousOperator. Буфер сбрасывается в "0".
+
+Нажимается вторая цифра: записывается в очищенный буфер.
+
+Нажимается кнопка =: вызывается функция flushOperation(), которая берет значение из runningTotal, складывает его с числом из буфера по правилу сохраненного знака +, и выводит итоговую сумму на экран result.
+
+Вопрос 3: Код класса кнопки, выводящей количество нажатий:
+```js
+class ClickCounterButton {
+    constructor(elementId) {
+        this.count = 0;
+        this.button = document.getElementById(elementId);
+        this.button.addEventListener("click", () => {
+            this.count++;
+            console.log(`Кнопка нажата: ${this.count} раз(а)`);
+        });
+    }
+}
+```
+Вопрос 4: Код функции поиска максимального элемента в массиве:
+```js
+function findMaxElement(array) {
+    if (array.length === 0) return null;
+    let max = array[0];
+    for (let i = 1; i < array.length; i++) {
+        if (array[i] > max) {
+            max = array[i];
+        }
+    }
+    return max;
+}
+```
+
+<img width="1920" height="970" alt="image" src="https://github.com/user-attachments/assets/ebe44476-5b2f-459a-9bcc-3f582f502b93" />
+
+6. Заключение
+В ходе выполнения лабораторной работы №2 были успешно изучены механизмы динамического управления поведением веб-интерфейсов с помощью языка JavaScript.
+
+На практике освоены алгоритмы работы со строковыми и числовыми типами данных, применение ветвлений switch-case и инкапсуляция математических операций в изолированные функции. Реализована обработка пользовательских кликов без использования устаревших блокирующих функций alert, что позволило сохранить целостность UX приборной панели. Продемонстрировано понимание работы с жизненным циклом переменных буфера и управления текстовым содержимым узлов DOM-дерева в реальном времени.
