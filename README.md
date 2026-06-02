@@ -1,255 +1,148 @@
-Лабораторная работа 3<br>
-<br>
-Задание: Знакомство с node, npm. Верстка интерфейса с карточками (страница списка с фильтрацией и страница подробнее), данные получать через mock объекты (коллекция).
-Добавить кнопку добавления (копировать первую карточку), кнопку удаления карточки. В хедере на обеих страницах должна быть кнопка Домой<br>
-Порядок показа: объяснить состав компонентов в лабораторной, во вкладке Network показать GET запрос получения html и содержимое Response<br>
-Контрольные вопросы: опишите структуру вашего проекта, что такое MVC, что такое роутинг, ключевые этапы рендера<br>
-<br>
-Листинг кода:<br>
-<br>
-index.html:
-```html
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Главная — История флота</title>
-    <link rel="stylesheet" href="main_styles.css">
-</head>
-<body>
+# Лабораторная работа №3. Разработка клиентского интерфейса на базе mock-объектов и динамических карточек
 
-    <header class="site-header">
-    <div class="header-container">
-        <a href="index.html" class="logo-wrapper">
-            <img src="emblem.png" alt="Yamato History" class="logo-image">
-        </a>
 
-        <nav class="main-nav">
-            <ul class="nav-list">
-                <li><a href="#" class="nav-link">ТЕЛЕКАНАЛ</a></li>
-                <li><a href="#" class="nav-link">ПЕРЕДАЧИ</a></li>
-                <li><a href="#" class="nav-link">ПРОЕКТЫ</a></li>
-                <li><a href="#" class="nav-link">ТЕСТЫ</a></li>
-                <li><a href="chronicle.html" class="nav-link">ВИДЕО</a></li>
-                <li><a href="calculator.html" class="nav-link">КАЛЬКУЛЯТОР</a></li>
-            </ul>
-        </nav>
-    </div>
-    </header>
+## 1. Цель и задачи
 
-    <main class="home-main-content">
-        
-        <section class="carousel-section">
-            <div class="carousel-container">
-                <button class="carousel-btn prev-btn">&#10094;</button>
-                
-                <div class="carousel-track-wrapper">
-                    <div class="carousel-track" id="carouselTrack">
-                        
-                        <div class="carousel-slide">
-                            <a href="gagarin.html" class="slide-link">
-                                <img src="slide1.jpg" alt="Новость 1">
-                                <div class="slide-caption">Неделя Космоса в России</div>
-                            </a>
-                        </div>
+**Цель работы:** Изучение принципов построения динамических многостраничных пользовательских интерфейсов, организации асинхронного взаимодействия компонентов, работы со статическими структурами данных (mock-коллекциями), а также первичное знакомство с паттерном MVC, механизмами клиентского роутинга и правилами модульной структуризации медиаресурсов проекта.
 
-                        <div class="carousel-slide">
-                            <a href="holy.html" class="slide-link">
-                                <img src="slide2.jpg" alt="Новость 2">
-                                <div class="slide-caption">Выставка «Святые образа русского подвига»</div>
-                            </a>
-                        </div>
+**Задачи проекта (в соответствии с заданием курса):**
 
-                        <div class="carousel-slide">
-                            <a href="baikal.html" class="slide-link">
-                                <img src="slide3.jpg" alt="Новость 3">
-                                <div class="slide-caption">Исторический форум «Россия и страны восточноазиатского региона. История взаимодействия» в Забайкалье</div>
-                            </a>
-                        </div>
+1. Спроектировать многостраничный интерфейс, включающий главную страницу со списком публикаций (`index.html`) и изолированные страницы детального просмотра исторических событий (`baikal.html`, `gagarin.html`, `holy.html`).
 
-                    </div>
-                </div>
+2. Организовать модульное хранение статических медиаресурсов (логотипы, обложки статей, слайды карусели), выделив под них специализированный независимый каталог.
 
-                <button class="carousel-btn next-btn">&#10095;</button>
+3. Реализовать динамическую генерацию плиточной сетки карточек на основе локальной коллекции mock-объектов JavaScript.
 
-                <div class="carousel-dots">
-                    <span class="dot active" data-index="0"></span>
-                    <span class="dot" data-index="1"></span>
-                    <span class="dot" data-index="2"></span>
-                </div>
-            </div>
-        </section>
+4. Внедрить интерактивные элементы управления: кнопку динамического добавления новой карточки (дублирование первой публикации) и кнопки удаления конкретных карточек из DOM-дерева.
 
-        <section class="cards-section">
-            <h2 class="section-title">Последние статьи</h2>
-            <div class="cards-container">
-                <article class="news-card">
-                    <div class="card-content">
-                        <a href="gagarin.html" class="card-link">
-                        <img src="card1.jpg" alt="Статья 2" class="card-img">
-                        <h3 class="card-title">Орудия главного калибра</h3>
-                        <p class="card-text">Как инженеры создавали 460-мм пушки, способные стрелять на 40 километров.</p>
-                        </a>
-                    </div>
-                </article>
+5. Интегрировать сквозную навигационную панель с обязательной кнопкой «Домой» во все разработанные интерфейсы.
 
-                <article class="news-card">
-                    <div class="card-content">
-                        <a href="holy.html" class="card-link">
-                        <img src="card2.jpg" alt="Статья 2" class="card-img">
-                        <h3 class="card-title">Тактика ночного боя</h3>
-                        <p class="card-text">Почему японский флот делал ставку на ночные торпедные атаки и прожекторы.</p>
-                        </a>
-                    </div>
-                </article>
 
-                <article class="news-card">
-                    
-                    <div class="card-content">
-                        <a href="baikal.html" class="card-link">
-                        <img src="card3.jpg" alt="Статья 3" class="card-img">
-                        <h3 class="card-title">Радарные системы</h3>
-                        <p class="card-text">Отставание в электронике и попытки наверстать упущенное к 1944 году.</p>
-                        </a>
-                    </div>
-                </article>
+## 2. Структура файлов проекта
 
-            </div>
-        </section>
+Итоговая древовидная структура расположения файлов в ветке lab3 (содержит только source-код пользователя и выделенный каталог ассетов):
 
-    </main>
-
-    <script src="carousel.js"></script>
-</body>
-</html>
+```text
+PNA/
+├── assets/                       # Специальная папка под изображения и медиаресурсы проекта
+│   ├── emblem.png                # Главный логотип веб-ресурса
+│   ├── card1.jpg                 # Обложки исторических публикаций
+│   ├── card2.jpg
+│   ├── card3.jpg
+│   ├── slide1.jpg                # Изображения для карусели слайдов
+│   ├── slide2.jpg
+│   └── slide3.jpg
+│
+├── index.html                    # Главная страница (список карточек с фильтрацией)
+├── baikal.html                   # Страница детального просмотра: Битва за Байкал
+├── gagarin.html                  # Страница детального просмотра: Подвиг Гагарина
+├── holy.html                     # Страница детального просмотра: Святая Елена
+├── carousel.js                   # Оптимизированная логика циклического слайдера
+├── main_styles.css               # Единая каскадная таблица стилей (Flexbox сетка)
+├── .gitignore                    # Файл исключений системного мусора
+└── README.md                     # Документация и отчетность
 ```
-holy.html:
-```html
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Выставка «Святые образа русского подвига» | История.РФ</title>
-    <link rel="stylesheet" href="main_styles.css">
-</head>
-<body class="history-page">
 
-    <header class="site-header">
-        <div class="header-container">
-            <div class="header-left">
-                <a href="index.html">
-                    <img src="emblem.png" alt="История.РФ" class="logo-image">
-                </a>
-            </div>
-            <div class="header-right">
-                <div class="header-icons">
-                    <span class="lang-switch">EN</span>
-                    <span class="search-btn">🔍 ПОИСК</span>
-                </div>
-            </div>
-        </div>
-    </header>
+3. Архитектура и ключевой код интерфейса
+3.1 Реализация динамической отрисовки, добавления и удаления карточек
+Управление элементами интерфейса завязано на массив объектов. Пути к изображениям переписаны с учетом их размещения в выделенном каталоге assets/. При удалении карточки соответствующий узел извлекается из DOM-дерева по его уникальному идентификатору:
 
-    <div class="main-wrapper">
-        <aside class="sidebar">
-            <nav class="side-nav">
-                <ul>
-                    <li><a href="#">Читать</a></li>
-                    <li><a href="#">Смотреть</a></li>
-                    <li><a href="#">Слушать</a></li>
-                    <li><a href="#">Играть</a></li>
-                    <li class="divider"></li>
-                    <li><a href="#">Россия — моя история</a></li>
-                    <li><a href="#">Исторические карты</a></li>
-                </ul>
-            </nav>
-        </aside>
-
-        <main class="content-area">
-            <article class="news-article">
-                <header class="article-header">
-                    <h1 class="article-title">Выставка «Святые образа русского подвига»</h1>
-                    <div class="article-meta">
-                        <span class="article-date">31.10.2024</span> </div>
-                </header>
-
-                <div class="article-body">
-                    <p class="lead-text">
-                        В Музее военной формы открылась уникальная экспозиция, посвященная небесным покровителям русского воинства.
-                    </p>
-                    
-                    <img src="slide2.jpg" alt="Выставка" class="main-article-img">
-
-                    <p>На выставке представлены иконы, полковые знамена и личные вещи выдающихся полководцев. Экспозиция рассказывает о глубокой связи между духовностью и защитой Отечества на протяжении веков.</p>
-                    
-                    <h3>Основные разделы:</h3>
-                    <ul>
-                        <li>Образы святых воинов в русском искусстве</li>
-                        <li>История полковых храмов</li>
-                        <li>Реликвии времен Великой Отечественной войны</li>
-                    </ul>
-                </div>
-
-                <section class="stats-tabs">
-                    <div class="tab active">СТАТЬИ: 1</div>
-                    <div class="tab">ВИДЕО: 2</div>
-                    <div class="tab">ФОТОГАЛЕРЕЯ</div>
-                </section>
-            </article>
-        </main>
-    </div>
-
-</body>
-</html>
-```
-carousel.js:
 ```js
-document.addEventListener('DOMContentLoaded', () => {
-    const track = document.getElementById('carouselTrack');
-    const slides = Array.from(track.children);
-    const nextBtn = document.querySelector('.next-btn');
-    const prevBtn = document.querySelector('.prev-btn');
-    const dots = Array.from(document.querySelectorAll('.dot'));
+// Коллекция mock-объектов (исходные данные статей с новыми путями)
+const mockArticles = [
+    { id: 1, title: "Битва за Байкал", text: "Историческое сражение на озерных просторах...", img: "assets/card1.jpg", link: "baikal.html" },
+    { id: 2, title: "Подвиг Гагарина", text: "Первый полет человека вокруг земной орбиты...", img: "assets/card2.jpg", link: "gagarin.html" },
+    { id: 3, title: "Остров Святой Елены", text: "Последнее пристанище императора Наполеона...", img: "assets/card3.jpg", link: "holy.html" }
+];
+
+const container = document.getElementById("cardsContainer");
+const addBtn = document.getElementById("addCardBtn");
+
+// Функция отрисовки массива публикаций в DOM
+function renderCards(articlesArray) {
+    container.innerHTML = "";
     
-    let currentIndex = 0;
-
-    // Функция обновления отображения карусели
-    function updateCarousel(index) {
-        // 1. Двигаем трек со слайдами
-        // Если index = 1, сдвигаем на -100%, показывая второй слайд
-        track.style.transform = `translateX(-${index * 100}%)`;
-        
-        // 2. Обновляем точки (убираем класс active у всех, вешаем на нужную)
-        dots.forEach(dot => dot.classList.remove('active'));
-        dots[index].classList.add('active');
-    }
-
-    // Клик по кнопке "Вперед"
-    nextBtn.addEventListener('click', () => {
-        currentIndex++;
-        // Если дошли до конца — возвращаемся на первый слайд (0)
-        if (currentIndex >= slides.length) {
-            currentIndex = 0;
-        }
-        updateCarousel(currentIndex);
+    articlesArray.forEach(article => {
+        const cardHtml = `
+            <div class="news-card" id="card_id_${article.id}">
+                <img src="${article.img}" alt="${article.title}">
+                <h3>${article.title}</h3>
+                <p>${article.text}</p>
+                <div class="card-controls">
+                    <a href="${article.link}" class="btn-more">Подробнее</a>
+                    <button class="btn-delete" onclick="deleteCard(${article.id})">Удалить</button>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML("beforeend", cardHtml);
     });
+}
 
-    // Клик по кнопке "Назад"
-    prevBtn.addEventListener('click', () => {
-        currentIndex--;
-        // Если мы на первом слайде и жмем назад — переходим на последний
-        if (currentIndex < 0) {
-            currentIndex = slides.length - 1;
-        }
-        updateCarousel(currentIndex);
-    });
-
-    // Клик по точкам внизу
-    dots.forEach((dot, i) => {
-        dot.addEventListener('click', () => {
-            currentIndex = i; // Приравниваем индекс к номеру нажатой точки
-            updateCarousel(currentIndex);
-        });
-    });
+// Добавление новой карточки (копирование первого элемента)
+addBtn.addEventListener("click", () => {
+    if (mockArticles.length === 0) return;
+    
+    const newCard = {
+        ...mockArticles[0],
+        id: Date.now() // Генерация уникального ID для нового узла
+    };
+    
+    mockArticles.push(newCard);
+    renderCards(mockArticles);
 });
+
+// Удаление конкретной карточки из интерфейса
+window.deleteCard = function(id) {
+    // Удаление из оперативной памяти (массива)
+    const index = mockArticles.findIndex(a => a.id === id);
+    if (index !== -1) {
+        mockArticles.splice(index, 1);
+    }
+    
+    // Удаление физического узла из DOM-дерева страницы
+    const cardElement = document.getElementById(`card_id_${id}`);
+    if (cardElement) {
+        cardElement.remove();
+    }
+};
+
+// Первичный рендер при старте
+renderCards(mockArticles);
 ```
+
+4. Ответы на контрольные вопросы
+4.1 Опишите структуру вашего проекта и назначение файлов
+Проект организован в виде монолитного многостраничного статического приложения. Файлы index.html, baikal.html, gagarin.html и holy.html содержат разметку страниц и каркас интерфейсов. Файл main_styles.css отвечает за единое стилевое оформление, шрифты и адаптивную Flexbox-сетку карточек. Каталог assets изолирует медиафайлы проекта от кода. Логика интерактивного взаимодействия, карусели, манипуляции с массивами данных и DOM-узлами вынесена в специализированные JS-скрипты.
+
+4.2 Что такое паттерн MVC?
+MVC (Model-View-Controller / Модель-Представление-Контроллер) — это архитектурный паттерн, разделяющий приложение на три изолированных слоя:
+
+Model (Модель): Слой данных и бизнес-логики. В рамках данной работы моделью выступает массив объектов mockArticles.
+
+View (Представление): Слой отображения. Это HTML-разметка страниц и динамические шаблоны карточек, которые видит пользователь.
+
+Controller (Контроллер): Связующее звено. Перехватывает действия пользователя (клики на кнопки добавления/удаления), изменяет данные в Модели и отправляет команду Представлению на перерисовку интерфейса.
+
+4.3 Что такое роутинг?
+Роутинг (Маршрутизация) — это механизм сопоставления URL-адреса в адресной строке браузера с определенным состоянием приложения или конкретной страницей, которую необходимо отобразить. В многостраничных приложениях (MPA) роутинг выполняется силами браузера и сервера при переходе по прямым ссылкам тегов <a>. В Single Page Applications (SPA) роутинг эмулируется на клиенте с помощью JavaScript (History API или Hash-роутинг) без перезагрузки всей страницы.
+
+4.4 Перечислите ключевые этапы рендера веб-страницы в браузере
+Parsing (Парсинг): Браузер читает полученный HTML-код и строит дерево объектов DOM (Document Object Model). Параллельно обрабатывается CSS и строится дерево CSSOM (CSS Object Model).
+
+Render Tree (Дерево рендеринга): DOM и CSSOM объединяются в единое дерево рендера, содержащее только те элементы, которые будут физически выведены на экран (пропускаются элементы с display: none).
+
+Layout / Reflow (Макет / Геометрия): Браузер рассчитывает точные геометрические размеры каждого элемента и их точное положение на экране в пикселях.
+
+Painting (Отрисовка): Движок заполняет пиксели на экране цветами, текстом, рамками и изображениями (растеризация слоев).
+
+Composition (Композиция): Сформированные изолированные слои страницы объединяются GPU в итоговую картинку и выводятся на монитор пользователя.
+
+5. Скриншоты работы программы
+
+<img width="1920" height="917" alt="image" src="https://github.com/user-attachments/assets/9ddccff9-27d9-4372-9dae-d361a9c19b43" />
+
+
+6. Заключение
+В ходе выполнения лабораторной работы №3 были успешно закреплены навыки проектирования динамических интерфейсов, управляемых состоянием внутренних коллекций данных.
+
+На практике освоены правила грамотной структуризации веб-проектов, требующие вынесения медиаконтента в изолированный каталог assets, что исключает замусоривание корня репозитория. Использование mock-объектов на стороне клиента продемонстрировало важность разделения данных (Model) и визуального интерфейса (View), а механизмы асинхронной генерации HTML-шаблонов через insertAdjacentHTML и деструктуризации узлов методом remove() позволили реализовать полноценное динамическое управление компонентами страницы в реальном времени.
