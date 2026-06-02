@@ -132,6 +132,7 @@ specBtn.addEventListener('click', () => {
 
 5. Скриншоты работы программы
 
+<img width="1920" height="964" alt="image" src="https://github.com/user-attachments/assets/67c6e9f6-cd9e-4549-a5ce-d80345745b46" />
 
 
 6. Заключение
