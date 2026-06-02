@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Линкор «Ямато» | История.РФ</title>
+    <link rel="stylesheet" href="main_styles.css">
+</head>
+
+<body class="history-page">
+    <header class="site-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="index.html"><img src="emblem.png" alt="История.РФ" class="logo-image"></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <main class="content-area">
+            <article class="news-article" id="articleContainer">
+                <p>Загрузка данных с сервера...</p>
+            </article>
+        </main>
+    </div>
+
+    <script type="module">
+        import { ajax } from './modules/ajax.js';
+        import { articleUrls } from './modules/articleUrls.js';
+        
+        // Импортируем модули Three.js, установленные через npm в 6 лабе
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+        import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+
+        const container = document.getElementById('articleContainer');
+        const ARTICLE_ID = 1;
+
+        // =======================================================
+        // ЧАСТЬ 1 ДЗ: Алгоритмическая логика (Тема: Живучесть ВМВ)
+        // =======================================================
+        function runBattleSimulation() {
+            // Объект корабля (Тема: Система электронных покупок / аналог для флота)
+            const warshipStatus = {
+                shipName: "Суперлинкор Ямато",
+                armorThickness: 410, // Толщина главного бронепояса в мм
+                damagePerTorpedo: 75 // Сколько мм брони эквивалентно разрушает торпеда
+            };
+
+            // Коллекция (массив) для хранения истории повреждений
+            const structuralDamageLog = [];
+            let attackCounter = 0;
+
+            // Цикл с постусловием (выполняется, пока броня держит критический уровень)
+            do {
+                attackCounter++;
+                warshipStatus.armorThickness -= warshipStatus.damagePerTorpedo;
+
+                // Работа со строками
+                let statusReportString = `Атака №${attackCounter}. Эффективная броня снизилась до ${warshipStatus.armorThickness} мм.`;
+
+                // Запись объектов в коллекцию
+                structuralDamageLog.push({
+                    hitNumber: attackCounter,
+                    currentArmor: warshipStatus.armorThickness,
+                    message: statusReportString
+                });
+
+            } while (warshipStatus.armorThickness > 150); // Крутим, пока броня выше критических 150 мм
+
+            // Вывод результата в консоль браузера для демонстрации преподавателю
+            console.log("--- ОТЧЕТ СЛУЖБЫ ЖИВУЧЕСТИ КОРАБЛЯ (ЧАСТЬ 1 ДЗ) ---");
+            console.log(structuralDamageLog);
+        }
+
+        // =======================================================
+        // ЧАСТЬ 2 ДЗ: Загрузка статьи с сервера + Рендеринг 3D
+        // =======================================================
+        async function loadSingleArticle() {
+            // Требование ЛР6: fetch-запрос через async/await
+            const data = await ajax.get(articleUrls.getArticleById(ARTICLE_ID));
+
+            if (data) {
+                // Строим разметку статьи, резервируя контейнер под 3D canvas
+                container.innerHTML = `
+                    <header class="article-header">
+                        <h1 class="article-title">${data.title}</h1>
+                        <div class="article-meta">
+                            <span class="article-date" style="background:#cc0000; padding:3px 8px; border-radius:3px; color:#fff;">
+                                ${data.category}
+                            </span>
+                        </div>
+                    </header>
+                    <div class="article-body">
+                        <p class="lead-text">${data.text}</p>
+                        
+                        <div id="3d-canvas-container" style="width: 100%; height: 450px; background: #1a1a1a; margin-top: 25px; border-radius: 6px; box-shadow: inset 0 0 10px #000;"></div>
+                    </div>
+                `;
+
+                // 1. Запускаем вычисления из Части 1 ДЗ
+                runBattleSimulation();
+
+                // 2. Инициализируем интерактивную сцену Three.js из Части 2 ДЗ
+                init3DRenderer();
+            } else {
+                container.innerHTML = '<p style="color: red;">Ошибка загрузки статьи с сервера.</p>';
+            }
+        }
+
+        function init3DRenderer() {
+            const threeContainer = document.getElementById('3d-canvas-container');
+            if (!threeContainer) return;
+
+            // 1. Сцена
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a1a); // Тёмный фон для контраста
+
+            // 2. Камера
+            const camera = new THREE.PerspectiveCamera(45, threeContainer.clientWidth / threeContainer.clientHeight, 0.1, 1000);
+            camera.position.set(0, 8, 20); // Смещаем камеру, чтобы видеть модель сверху и сбоку
+
+            // 3. Рендерер
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(threeContainer.clientWidth, threeContainer.clientHeight);
+            threeContainer.appendChild(renderer.domElement);
+
+            // 4. Освещение (Обязательно, чтобы модель не была полностью чёрной)
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.6);
+            directionalLight.position.set(15, 20, 10);
+            scene.add(directionalLight);
+
+            // 5. Контроллеры OrbitControls (Интерактивное вращение мышью)
+            const controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true; // Плавное скольжение при вращении
+
+            // 6. Загрузка 3D-модели корабля (.glb)
+            const loader = new GLTFLoader();
+            loader.load('./models/ship.glb', (gltf) => {
+                const model = gltf.scene;
+                
+                // Автоматическое центрирование и выравнивание по виртуальному полу
+                const box = new THREE.Box3().setFromObject(model);
+                const center = box.getCenter(new THREE.Vector3());
+                model.position.x += (model.position.x - center.x);
+                model.position.z += (model.position.z - center.z);
+                model.position.y += (model.position.y - box.min.y);
+
+                scene.add(model);
+            }, undefined, (error) => {
+                console.error('Ошибка при загрузке GLB модели:', error);
+            });
+
+            // 7. Игровой цикл анимации (Рендеринг каждого кадра)
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update(); // Обновляем положение камеры при вращении мышью
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            // Автоматическая адаптация 3D-окна при изменении размеров экрана
+            window.addEventListener('resize', () => {
+                camera.aspect = threeContainer.clientWidth / threeContainer.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(threeContainer.clientWidth, threeContainer.clientHeight);
+            });
+        }
+
+        // Запускаем общую асинхронную сборку страницы
+        loadSingleArticle();
+    </script>
+</body>
+
+</html>
