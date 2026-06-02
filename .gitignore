@@ -1,0 +1,38 @@
+# Зависимости и пакеты (категорически не пушим, весят сотни мегабайт)
+node_modules/
+jspm_packages/
+.pnp/
+.pnp.js
+
+# Локальные логи npm и серверов
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Системные файлы Windows и WSL (скрываем Zone.Identifier и мусорные файлы)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*$*
+*.Zone.Identifier
+
+# Специфичные файлы macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Папки локальных сборок и кэша Vite / IDE
+.apps/
+.vite/
+.out/
+.compiled/
+.vscode/
+.idea/
+
+# Локальные файлы конфигурации окружения (с паролями/ключами, если появятся)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
