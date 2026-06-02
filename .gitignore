@@ -1,0 +1,13 @@
+# Зависимости проекта (категорически не пушим)
+node_modules/
+package-lock.json
+
+# Системные файлы Windows и WSL
+*.Zone.Identifier
+Thumbs.db
+Desktop.ini
+
+# Логи и временные файлы редакторов
+*.log
+.vscode/
+.idea/
