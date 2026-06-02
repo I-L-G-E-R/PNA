@@ -1,0 +1,22 @@
+# Системный мусор Windows и WSL (скрываем файлы зон и идентификаторов)
+*.Zone.Identifier
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*$*
+
+# Специфичные файлы macOS
+.DS_Store
+
+# Настройки редакторов и IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Временные файлы и логи
+*.log
+npm-debug.log*
