@@ -168,7 +168,8 @@ PNA/
 
 4. Скриншоты работы программы
 
-![Uploading image.png…]()
+<img width="1920" height="970" alt="image" src="https://github.com/user-attachments/assets/ebe44476-5b2f-459a-9bcc-3f582f502b93" />
+
 
 
 
