@@ -1,0 +1,15 @@
+# Зависимости и автогенерируемые сборки пакетов
+node_modules/
+dist/
+package-lock.json
+
+# Системный мусор операционных систем и WSL
+*.Zone.Identifier
+Thumbs.db
+Desktop.ini
+
+# Локальные логи и настройки сред разработки
+*.log
+.vscode/
+.idea/
+.vite/
